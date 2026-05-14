@@ -1,0 +1,104 @@
+/*----------------------------------------------------------------------------*/
+/* TASK LAYER: Real-Time Operating System Layer Task Documentation */
+/*----------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------*/
+/* RTOS LAYER */
+/*----------------------------------------------------------------------------*/
+/**
+@defgroup	os-layer Operating System Layer
+@brief		Contain functions and properties of the Real-Time Operating System including its
+			Boot Library, Core Layer and Exception Handlers.
+@copydoc	rtos6g2
+*/
+
+/**
+@defgroup	os-layer-rtos Real-Time Operating System
+@ingroup	os-layer
+@brief		Contain functions and properties of the Real-Time Operating System
+@details 	Contain functions and properties of the Real-Time Operating System
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Public Functions and Public Properties */
+/*----------------------------------------------------------------------------*/
+/**
+@defgroup	os-layer-rtos-functions-public Public Functions
+@ingroup	os-layer-rtos
+@brief		Public functions of the Real-Time Operating System layer
+@details 	Contain Public functions of the Real-Time Operating System layer
+*/
+
+/**
+@defgroup	os-layer-rtos-properties-public Public Properties
+@ingroup	os-layer-rtos
+@brief		Public properties of the Real-Time Operating System layer
+@note		The Real-Time Operating System layer only contains public data types
+			and it does not have public variables and defines and macros.
+*/
+
+	/**
+	@cond		HIDE_THIS
+	@defgroup	os-layer-rtos-properties-public-variables Variables
+	@ingroup	os-layer-rtos-properties-public
+	@brief		Public variables of the Real-Time Operating System layer
+	@note		The Real-Time Operating System layer does not contain public variables.
+	@endcond
+	*/
+
+	/**
+	@defgroup	os-layer-rtos-properties-public-data-types Data Types
+	@ingroup	os-layer-rtos-properties-public
+	@brief		Public data types of the Real-Time Operating System layer
+	@details	This is the detailed description of the Public data types of the Real-Time Operating System layer 
+	*/
+
+	/**
+	@cond		HIDE_THIS
+	@defgroup	os-layer-rtos-properties-public-defines Defines and Macros
+	@ingroup	os-layer-rtos-properties-public
+	@brief		Public defines and macros of the Real-Time Operating System layer
+	@note		The Real-Time Operating System layer does not contain
+				public defines and macros.
+	@endcond
+	*/
+		
+/*----------------------------------------------------------------------------*/
+/* Private Functions and Private Properties */
+/*----------------------------------------------------------------------------*/
+/**
+@cond HIDE_THIS
+@defgroup os-layer-rtos-functions-private Private Functions
+@ingroup os-layer-rtos
+@endcond
+*/
+
+/**
+@cond HIDE_THIS
+@defgroup os-layer-rtos-properties-private Private Properties
+@ingroup os-layer-rtos
+@endcond
+*/
+
+	/**
+	@cond HIDE_THIS
+	@defgroup os-layer-rtos-properties-private-variables Variables & Constants
+	@ingroup os-layer-rtos-properties-private
+	@endcond
+	*/
+		
+	/**
+	@cond HIDE_THIS
+	@defgroup os-layer-rtos-properties-private-data-types Data Types
+	@ingroup os-layer-rtos-properties-private
+		
+		@defgroup os-layer-rtos-properties-private-data-types-task-queue-declarations Task Queue Declarations
+		@ingroup os-layer-rtos-properties-private-data-types
+		
+		@defgroup os-layer-rtos-properties-private-data-types-objects Objects
+		@ingroup os-layer-rtos-properties-private-data-types
+		@endcond
+		*/
+		
+		
+		
+	

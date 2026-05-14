@@ -1,0 +1,168 @@
+/*----------------------------------------------------------------------------*/
+/* TASK LAYER: Real-Time Operating System Core Layer Documentation */
+/*----------------------------------------------------------------------------*/
+/**
+@defgroup	os-layer-core Real-Time Operating System Core Layer
+@ingroup	os-layer
+@brief		Real-Time Operating System Core API
+*/
+*/
+
+/*----------------------------------------------------------------------------*/
+/* CORE ENGINE ROUTINES (EXECUTE) */
+/*----------------------------------------------------------------------------*/
+/* Public Functions and Public Properties */
+/*----------------------------------------------------------------------------*/
+/**
+@defgroup	os-layer-core-exe Core Engine
+@ingroup	os-layer-core
+@brief		Real-Time Operating System Core Engine
+*/
+
+/** 
+@defgroup	os-layer-core-exe-functions-public Public Functions
+@ingroup	os-layer-core-exe
+@brief		Real-Time Operating System Core Engine Functions
+*/
+	
+/**
+@defgroup	os-layer-core-exe-properties-public Public Properties
+@ingroup	os-layer-core-exe
+@brief		Real-Time Operating System Core Engine Properties
+@note		The Core Engine Routines of the Real-Time Operating System layer only contain public data types
+            and does not have public variables and defines and macros.
+*/
+
+	/**
+	@cond		HIDE_THIS
+	@defgroup	os-layer-core-exe-properties-public-variables Variables
+	@ingroup	os-layer-core-exe-properties-public
+	@brief		Real-Time Operating System Core Engine Variables
+	@note		The Core Engine Routines of the Real-Time Operating System Core layer does not contain
+				public variables.
+	@endcond
+	*/
+
+	/**
+	@defgroup	os-layer-core-exe-properties-public-data-types Data Types
+	@ingroup	os-layer-core-exe-properties-public
+	@brief		Real-Time Operating System Core Engine Data Types
+	@note		The Core Engine Routines of the Real-Time Operating System Core layer does not contain
+				public data types.
+	*/
+		
+		/**
+		@defgroup	os-layer-core-exe-properties-public-data-types-task-queue-declarations Task Queue Declarations
+		@ingroup	os-layer-core-exe-properties-public-data-types
+		@brief		Real-Time Operating System Core Engine Task Queue Declarations
+		*/
+
+		/**
+		@defgroup	os-layer-core-exe-properties-public-data-types-objects Objects
+		@ingroup	os-layer-core-exe-properties-public-data-types
+		@brief		Real-Time Operating System Core Engine Objects
+		*/
+		*/
+
+	/**
+	@cond		HIDE_THIS
+	@defgroup	os-layer-core-exe-properties-public-defines Defines and Macros
+	@ingroup	os-layer-core-exe-properties-public
+	@brief		Real-Time Operating System Core Engine Defines and Macros
+	@note		The Core Engine Routines of the Real-Time Operating System Core layer does not contain
+				public defines and macros.
+	@endcond
+	*/
+
+/*----------------------------------------------------------------------------*/
+/* Private Functions and Private Properties */
+/*----------------------------------------------------------------------------*/
+/**
+@cond		HIDE_THIS
+@defgroup	os-layer-core-exe-functions-private Private Functions
+@ingroup	os-layer-core-exe
+@endcond
+*/
+		
+/**
+@cond		HIDE_THIS
+@defgroup	os-layer-core-exe-properties-private Private Properties
+@ingroup	os-layer-core-exe
+@endcond
+*/
+
+	/**
+	@cond		HIDE_THIS
+	@defgroup	os-layer-core-exe-properties-private-variables Variables & Constants
+	@ingroup	os-layer-core-exe-properties-private
+	@endcond
+	*/
+	
+	/**
+	@cond		HIDE_THIS
+	@defgroup	os-layer-core-exe-properties-private-data-types Data Types
+	@ingroup	os-layer-core-exe-properties-private
+		
+	@defgroup	os-layer-core-exe-properties-private-data-types-task-queue-declarations Task Queue Declarations
+	@ingroup	os-layer-core-exe-properties-private-data-types
+		
+	@defgroup	os-layer-core-exe-properties-private-data-types-objects Objects
+	@ingroup	os-layer-core-exe-properties-private-data-types
+	@endcond
+	*/
+
+/*----------------------------------------------------------------------------*/
+/* LOW-LEVEL INTERRUPT EXCEPTION HANDLERS */
+/*----------------------------------------------------------------------------*/
+/* Public Functions and Public Properties */
+/*----------------------------------------------------------------------------*/
+/**
+@defgroup	os-layer-core-int Low-Level Interrupt Exception Handlers
+@ingroup	os-layer-core
+@brief		Real-Time Operating System Core Engine Low-Level Interrupt Exception Handler
+@note		The Low-Level Interrupt Exception Handlers only provide public functions and do not
+			have public properties.
+*/
+
+/** 
+@defgroup	os-layer-core-int-functions-public Public Functions
+@ingroup	os-layer-core-int
+@brief		Real-Time Operating System Core Engine Low-Level Interrupt Exception Handler Functions
+*/
+
+/*----------------------------------------------------------------------------*/
+/* Private Functions and Private Properties */
+/*----------------------------------------------------------------------------*/
+/**
+@cond		HIDE_THIS
+@defgroup	os-layer-core-int-functions-private Private Functions
+@ingroup	os-layer-core-int
+@endcond
+*/
+		
+/**
+@cond		HIDE_THIS
+@defgroup	os-layer-core-int-properties-private Private Properties
+@ingroup	os-layer-core-int
+@endcond
+*/
+
+	/**
+	@cond		HIDE_THIS
+	@defgroup	os-layer-core-int-properties-private-variables Variables & Constants
+	@ingroup	os-layer-core-int-properties-private
+	@endcond
+	*/
+	
+	/**
+	@cond		HIDE_THIS
+	@defgroup	os-layer-core-int-properties-private-data-types Data Types
+	@ingroup	os-layer-core-int-properties-private
+		
+	@defgroup	os-layer-core-int-properties-private-data-types-task-queue-declarations Task Queue Declarations
+	@ingroup	os-layer-core-int-properties-private-data-types
+		
+	@defgroup	os-layer-core-int-properties-private-data-types-objects Objects
+	@ingroup	os-layer-core-int-properties-private-data-types
+	@endcond
+	*/

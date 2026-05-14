@@ -1,0 +1,190 @@
+/*----------------------------------------------------------------------------*/
+/* TASK LAYER: Real-Time Operating System Core Layer Documentation */
+/*----------------------------------------------------------------------------*/
+/**
+@defgroup	app-rtos-layer-core Real-Time Operating System Core Layer
+@ingroup	app-rtos-layer
+@brief		Contains functions and properties of the Real-Time Operating System Core layer
+@details 
+*/
+
+/*----------------------------------------------------------------------------*/
+/* EXCEPTION HANDLERS */
+/*----------------------------------------------------------------------------*/
+/* Public Functions and Public Properties */
+/*----------------------------------------------------------------------------*/
+/**
+@defgroup	app-rtos-layer-core-exc Low-Level Exception Handlers
+@ingroup	app-rtos-layer-core
+@brief		Contains functions and properties of Exception Handlers of the Real-Time Operating System Core layer
+@details 
+*/
+
+/** 
+@defgroup	app-rtos-layer-core-exc-functions-public Public Functions
+@ingroup	app-rtos-layer-core-exc
+@brief		Public functions of the Exception Handlers of the Real-Time Operating System Core layer
+@details	This is the detailed description of public functions of Exception Handlers of the Real-Time Operating System Core layer.
+*/
+	
+/**
+@defgroup	app-rtos-layer-core-exc-properties-public Public Properties
+@ingroup	app-rtos-layer-core-exc
+@brief		Public properties of the Exception Handlers of the Real-Time Operating System Core layer
+@details	This is the detailed description of public variables, data types and enumerations, and defines and macros 
+			of Exception Handlers of the Real-Time Operating System Core layer.
+*/
+
+	/**
+	@defgroup	app-rtos-layer-core-exc-properties-public-variables Variables
+	@ingroup	app-rtos-layer-core-exc-properties-public
+	@brief		Public variables of Exception Handlers of the Real-Time Operating System Core layer
+	*/
+
+	/**
+	@defgroup	app-rtos-layer-core-exc-properties-public-data-types Data Types
+	@ingroup	app-rtos-layer-core-exc-properties-public
+	@brief		Public data types and enumerations of Exception Handlers of the Real-Time Operating System Core layer
+	*/
+
+	/**
+	@defgroup	app-rtos-layer-core-exc-properties-public-defines Defines and Macros
+	@ingroup	app-rtos-layer-core-exc-properties-public
+	@brief		Public defines and macros of Exception Handlers of the Real-Time Operating System Core layer
+	*/
+		
+/*----------------------------------------------------------------------------*/
+/* Private Functions and Private Properties */
+/*----------------------------------------------------------------------------*/
+/**
+@cond		HIDE_THIS
+@defgroup	app-rtos-layer-core-exc-functions-private Private Functions
+@ingroup	app-rtos-layer-core-exc
+@endcond
+*/
+		
+/**
+@cond		HIDE_THIS
+@defgroup	app-rtos-layer-core-exc-properties-private Private Properties
+@ingroup	app-rtos-layer-core-exc
+@endcond
+*/
+
+	/**
+	@cond		HIDE_THIS
+	@defgroup	app-rtos-layer-core-exc-properties-private-variables Variables & Constants
+	@ingroup	app-rtos-layer-core-exc-properties-private
+	@endcond
+	*/
+	
+	/**
+	@cond		HIDE_THIS
+	@defgroup	app-rtos-layer-core-exc-properties-private-data-types Data Types
+	@ingroup	app-rtos-layer-core-exc-properties-private
+		
+	@defgroup	app-rtos-layer-core-exc-properties-private-data-types-task-queue-declarations Task Queue Declarations
+	@ingroup	app-rtos-layer-core-exc-properties-private-data-types
+		
+	@defgroup	app-rtos-layer-core-exc-properties-private-data-types-objects Objects
+	@ingroup	app-rtos-layer-core-exc-properties-private-data-types
+	@endcond
+	*/
+	
+
+/*----------------------------------------------------------------------------*/
+/* CORE ENGINE ROUTINES (EXECUTE) */
+/*----------------------------------------------------------------------------*/
+/* Public Functions and Public Properties */
+/*----------------------------------------------------------------------------*/
+/**
+@defgroup	app-rtos-layer-core-exe Core Engine Routines
+@ingroup	app-rtos-layer-core
+@brief		Contains functions and properties of Core Engine Routines of the Real-Time Operating System Core layer
+@details 
+*/
+
+/** 
+@defgroup	app-rtos-layer-core-exe-functions-public Public Functions
+@ingroup	app-rtos-layer-core-exe
+@brief		Public functions of the Core Engine Routines of the Real-Time Operating System Core layer
+@details	This is the detailed description of public functions of Core Engine Routines of the Real-Time Operating System Core layer.
+*/
+	
+/**
+@defgroup	app-rtos-layer-core-exe-properties-public Public Properties
+@ingroup	app-rtos-layer-core-exe
+@brief		Public properties of the Core Engine Routines of the Real-Time Operating System Core layer
+@details	This is the detailed description of public variables, data types and enumerations, and defines and macros 
+			of Core Engine Routines of the Real-Time Operating System Core layer.
+*/
+
+	/**
+	@defgroup	app-rtos-layer-core-exe-properties-public-variables Variables
+	@ingroup	app-rtos-layer-core-exe-properties-public
+	@brief		Public variables of Core Engine Routines of the Real-Time Operating System Core layer
+	*/
+
+	/**
+	@defgroup	app-rtos-layer-core-exe-properties-public-data-types Data Types
+	@ingroup	app-rtos-layer-core-exe-properties-public
+	@brief		Public data types and enumerations of Core Engine Routines of the Real-Time Operating System Core layer
+	*/
+		
+		/**
+		@defgroup	app-rtos-layer-core-exe-properties-public-data-types-task-queue-declarations Task Queue Declarations
+		@ingroup	app-rtos-layer-core-exe-properties-public-data-types
+		@brief		Public task queue declarations under data types of Core Engine Routines of the Real-Time Operating System Core layer
+		*/
+
+		/**
+		@defgroup	app-rtos-layer-core-exe-properties-public-data-types-objects Objects
+		@ingroup	app-rtos-layer-core-exe-properties-public-data-types
+		@brief		Public objects under data types of Core Engine Routines of the Real-Time Operating System Core layer
+		*/
+
+	/**
+	@defgroup	app-rtos-layer-core-exe-properties-public-defines Defines and Macros
+	@ingroup	app-rtos-layer-core-exe-properties-public
+	@brief		Public defines and macros of Core Engine Routines of the Real-Time Operating System Core layer
+	*/
+
+/*----------------------------------------------------------------------------*/
+/* Private Functions and Private Properties */
+/*----------------------------------------------------------------------------*/
+/**
+@cond		HIDE_THIS
+@defgroup	app-rtos-layer-core-exe-functions-private Private Functions
+@ingroup	app-rtos-layer-core-exe
+@endcond
+*/
+		
+/**
+@cond		HIDE_THIS
+@defgroup	app-rtos-layer-core-exe-properties-private Private Properties
+@ingroup	app-rtos-layer-core-exe
+@endcond
+*/
+
+	/**
+	@cond		HIDE_THIS
+	@defgroup	app-rtos-layer-core-exe-properties-private-variables Variables & Constants
+	@ingroup	app-rtos-layer-core-exe-properties-private
+	@endcond
+	*/
+	
+	/**
+	@cond		HIDE_THIS
+	@defgroup	app-rtos-layer-core-exe-properties-private-data-types Data Types
+	@ingroup	app-rtos-layer-core-exe-properties-private
+		
+	@defgroup	app-rtos-layer-core-exe-properties-private-data-types-task-queue-declarations Task Queue Declarations
+	@ingroup	app-rtos-layer-core-exe-properties-private-data-types
+		
+	@defgroup	app-rtos-layer-core-exe-properties-private-data-types-objects Objects
+	@ingroup	app-rtos-layer-core-exe-properties-private-data-types
+	@endcond
+	*/
+
+
+
+

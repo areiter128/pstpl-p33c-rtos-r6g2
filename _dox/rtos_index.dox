@@ -1,0 +1,76 @@
+/*----------------------------------------------------------------------------*/
+/* TASK LAYER: Real-Time Operating System Layer Task Documentation */
+/*----------------------------------------------------------------------------*/
+
+/*RTOS*/
+
+/**
+@defgroup	operating-system-layer Real-Time Operating System
+@ingroup	app-rtos-layer
+@brief		Real-Time Operating System R6G2
+@details 
+*/
+
+	/* PUBLIC FUNCTIONS */
+	/** 
+	@defgroup operating-system-functions-public Public Functions
+	@ingroup  operating-system-layer
+	@brief    Real-Time Operating System R6G2 API Functions
+	@details 
+	*/
+	
+	/* PUBLIC PROPERTIES */
+	/**
+	@defgroup operating-system-properties-public Public Properties
+	@ingroup operating-system-layer
+	@brief Real-Time Operating System R6G2 API Properties
+	@details 
+	*/
+		/* DATA TYPES */
+		/**
+		@defgroup operating-system-properties-public-data-types Data Types
+		@ingroup operating-system-properties-public
+		@brief Real-Time Operating System R6G2 API Data Types
+		*/
+		
+	/* PRIVATE FUNCTIONS */
+	/**
+	@cond HIDE_THIS
+	@defgroup operating-system-functions-private Private Functions
+	@ingroup operating-system-layer
+	@brief Real-Time Operating System R6G2 Private Functions
+	@endcond
+	*/
+		
+	/* PRIVATE PROPERTIES */
+	/**
+	@cond HIDE_THIS
+	@defgroup operating-system-properties-private Private Properties
+	@ingroup operating-system-layer
+	@brief Real-Time Operating System R6G2 Private Properties
+	@endcond
+	*/
+		/* VARIABLES */
+		/**
+		@cond HIDE_THIS
+		@defgroup operating-system-properties-private-variables Variables & Constants
+		@ingroup operating-system-properties-private
+		@endcond
+		*/
+		/* DATA TYPES */
+		/**
+		@cond HIDE_THIS
+		@defgroup operating-system-properties-private-data-types Data Types
+		@ingroup operating-system-properties-private
+		
+		@defgroup operating-system-task-queue-declarations Task Queue Declarations
+		@ingroup operating-system-properties-private-data-types
+		
+		@defgroup operating-system-objects Objects
+		@ingroup operating-system-properties-private-data-types
+		@endcond
+		*/
+		
+		
+		
+	
