@@ -34,8 +34,8 @@
 #include <stdint.h> // include standard integer types header file
 #include <stdbool.h> // include standard boolean types header file
 
-extern uint16_t osTimer_Initialize (void);
-extern uint16_t osTimer_Enable (bool interruptEnable, uint8_t interruptPriority );
+extern int osTimer_Initialize (void);
+extern int osTimer_Enable (bool interruptEnable, uint8_t interruptPriority );
 
 #endif	/* OPERATING_SYSTEM_TIMER_H */
 

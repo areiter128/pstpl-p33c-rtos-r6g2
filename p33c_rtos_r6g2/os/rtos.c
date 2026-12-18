@@ -32,15 +32,33 @@ extern int rtos_End(void);
  **********************************************************************************/
 int rtos_Boot(void)
 {
-    int retval = 1;
-
-    retval &= osFosc_Initialize(); ///< Set up system oscillator for 100 MIPS operation
-    retval &= osAclk_Initialize(); ///< Set up Auxiliary PLL for 500 MHz (source clock to PWM module)
-    retval &= osGpio_Initialize(); ///< Initialize common device GPIOs
-    retval &= osDsp_Initialize();  ///< Initialize the DSP engine for fractional multiplication with saturation
-    retval &= Exceptions_SoftTrapsInitialize(false, false, false); // Initialize Soft-Traps configuring DSP events
+    uint16_t retval=1;
     
-    if(retval) taskManager.Status.bits.BootComplete = 1; // Set Boot Complete flag bit
+    if (!_SFTSWP)
+    {
+        retval &= osFosc_Initialize(); ///< Set up system oscillator for 100 MIPS operation
+        retval &= osAclk_Initialize(); ///< Set up Auxiliary PLL for 500 MHz (source clock to PWM module)
+        retval &= osGpio_Initialize(); ///< Initialize common device GPIOs
+
+    #if !defined (__BOOTLOADER)
+        retval &= osDsp_Initialize();  ///< Initialize the DSP engine for fractional multiplication with saturation
+    #endif
+
+        retval &= Exceptions_SoftTrapsInitialize(false, false, false); // Initialize Soft-Traps configuring DSP events
+
+        if(retval) taskManager.Status.bits.BootComplete = 1; // Set Boot Complete flag bit
+        
+    }
+    else
+    {
+        _SFTSWP = 0;
+        _T1IE = 1;
+        _GIE = 1;
+        
+        retval &= Exceptions_SoftTrapsInitialize(false, false, false); // Initialize Soft-Traps configuring DSP events
+
+        if(retval) taskManager.Status.bits.BootComplete = 1; // Set Boot Complete flag bit
+    }
     
     return(retval);
 }

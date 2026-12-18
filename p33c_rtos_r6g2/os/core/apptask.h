@@ -47,9 +47,9 @@
  ***********************************************************************************/
 enum APPTASK_CLASS_e {
     
-    APP_CLASS_NONE          = 0x0000,   ///<  Task execution priority is level #0 (no priority assignment)
-    APP_CLASS_LOW_PRIORITY  = 0x0001,   ///<  Task execution priority is level #1 (low priority)
-	APP_CLASS_HIGH_PRIORITY = 0x0002    ///<  Task execution priority is level #2 (high priority)
+    APP_PRIORITY_NONE   = 0U,   ///<  Task execution priority is level #0 (no priority assignment)
+    APP_PRIORITY_LOW    = 1U,   ///<  Task execution priority is level #1 (low priority)
+	APP_PRIORITY_HIGH   = 2U    ///<  Task execution priority is level #2 (high priority)
        
 };
 typedef enum APPTASK_CLASS_e APPTASK_CLASS_t;  ///< DESCRIPTION
@@ -171,8 +171,8 @@ typedef struct APPTASK_STATISTICS_s APPTASK_STATISTICS_t; ///<  DESCRIPTION
 struct APPTASK_PROPERTIES_s {
 
     APPTASK_EXECUTION_t TimeBase;       ///< Execution time settings of the application task object
-    APPTASK_CLASS_t     Priority;  ///< Execution priority class of the application task object (low priority, high priority)
-    uint16_t            TaskID;         ///< READ ONLY: Application task identifier asigned by the RTOS
+    APPTASK_CLASS_t     Priority;       ///< Execution priority class of the application task object (low priority, high priority)
+    int                 TaskID;         ///< READ ONLY: Application task identifier asigned by the RTOS
     int                 ReturnValue;    ///< READ ONLY: Application task latest return value
     
 }; ///<  DESCRIPTION

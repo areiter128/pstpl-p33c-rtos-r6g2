@@ -35,7 +35,7 @@
 #include <stdint.h> // include standard integer data types
 #include <stdbool.h> // include standard boolean data types
 
-//extern uint16_t osGpio_Initialize(void);
+extern int osGpio_Initialize(void);
 
 #endif	/* SYSTEM_INITIALIZE_GPIO_H */
 
