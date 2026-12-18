@@ -6,7 +6,7 @@
  * @version 1.0.6
  */
 
-#include <xc_pral.h> // include application paths declarations
+#include <xc_tdal.h> // include application paths declarations
 
 static const P33C_DSP_CONFIG_t osDspDefaultConfig;
 

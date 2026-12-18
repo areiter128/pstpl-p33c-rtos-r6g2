@@ -6,7 +6,7 @@
  * @version 1.0.6
  */
 
-#include <xc_pral.h> // include device peripheral register abstraction layer
+#include <xc_tdal.h> // include device target device abstraction layer
 
 #include "interrupts.h" // include interrupt exception type definitions header file
 #include "inlines.h" // include exception event call inline function header file

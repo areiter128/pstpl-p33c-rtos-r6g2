@@ -6,7 +6,7 @@
  * @version 1.0.3
  */
 
-#include <xc_pral.h> // include device peripheral register abstraction layer
+#include <xc_tdal.h> // include device target device abstraction layer
 
 #define TIMEOUT_LIMIT   5000U   // timeout counter maximum
 

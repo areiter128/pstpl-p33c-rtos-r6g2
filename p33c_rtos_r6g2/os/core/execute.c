@@ -6,7 +6,7 @@
  * @version 1.0.6
  */
 
-#include <xc_pral.h> // include device peripheral register abstraction layer
+#include <xc_tdal.h> // include device target device abstraction layer
 
 #include "config/os.h" // include operating system user configuration header file
 #include "taskmgr.h" // include private data type defiitions
