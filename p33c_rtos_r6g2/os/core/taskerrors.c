@@ -9,9 +9,9 @@
 #include <stdint.h> // include standard integer types header file
 #include <stdbool.h> // include standard boolean types header file
 
-#include "taskerrors.h"  // include task exceptions event data object header file
-#include "inlines.h"     // include scheduler inline functions hwader file
-#include "IAppTask.h" // include exception event call inline function header file
+#include "./taskerrors.h"  // include task exceptions event data object header file
+#include "./inlines.h"     // include scheduler inline functions hwader file
+#include "../IAppTask.h" // include exception event call inline function header file
 
 /*********************************************************************************
  * @ingroup os-layer-core-int-functions-public

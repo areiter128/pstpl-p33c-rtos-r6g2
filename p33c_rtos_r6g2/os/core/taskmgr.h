@@ -34,8 +34,7 @@
 #ifndef RTOS_TASKMGR_TYPEDEF_H
 #define	RTOS_TASKMGR_TYPEDEF_H
 
-#include <stdint.h> // include standard integer data types
-#include <stdbool.h> // include standard boolean data types
+#include <xc_tdal.h> // include target device abstraction layer
 #include <dsp.h> // include DSP data types
 
 /***********************************************************************************
@@ -61,11 +60,15 @@ struct OS_TASKMGR_STATUS_s {
     unsigned : 1; ///< Bit 9:  (reserved)
     unsigned : 1; ///< Bit 10: (reserved)
     unsigned : 1; ///< Bit 11: (reserved)
-    unsigned : 1; ///< Bit 12: (reserved)
+    unsigned LiveUpdate : 1; ///< Bit 12: When set, indicates that a live update is in progress. 
     unsigned Statistics : 1; ///< Bit 13: When set, enables capturing of execution time tracking statistics
     unsigned Suspend    : 1; ///< Bit 14: When set, skips the execution of application tasks but keeps running the OS
     unsigned Disable    : 1; ///< Bit 15: When set, causes the execution of main() to be terminated resulting in a CPU reset
 
+    #if (WORD_SIZE > 16U)   ///< Fill upper double word on 32-bit devices
+    unsigned : 16;          ///< Bits <31:16>: (reserved)
+    #endif
+    
 }__attribute__((packed)); ///< Task manager data status
 
 /***********************************************************************************
@@ -74,7 +77,7 @@ struct OS_TASKMGR_STATUS_s {
  **********************************************************************************/
 union OS_TASKMGR_STATUS_u {
     struct OS_TASKMGR_STATUS_s bits; ///< Status word bitfield
-    uint16_t value; ///< Status word value
+    uint_t value; ///< Status word value
 }__attribute__((aligned (2)));
 
 typedef union OS_TASKMGR_STATUS_u OS_TASKMGR_STATUS_t; ///< Task manager data status data type
@@ -89,8 +92,8 @@ typedef union OS_TASKMGR_STATUS_u OS_TASKMGR_STATUS_t; ///< Task manager data st
  **********************************************************************************/
 struct OS_TASKMGR_TIMEBASE_s {
     
-	int32_t Counter;  ///<  Operating system task execution tick counter
-	int32_t Period;   ///<  Operating system task execution period
+	uint_t Counter; ///<  Operating system task execution tick counter
+	uint_t Period;  ///<  Operating system task execution period
         
 }; ///< Task Manager Time Base Settings data structure
 typedef struct OS_TASKMGR_TIMEBASE_s OS_TASKMGR_TIMEBASE_t; ///<  Task Manager Time Base Settings data structure data type
@@ -124,9 +127,9 @@ typedef struct OS_TASKMGR_CPU_LOAD_s OS_TASKMGR_CPU_LOAD_t; ///<  ///<  CPU Load
  **********************************************************************************/
 struct OS_TASKMGR_TASKINFO_s {
     
-	uint16_t QueueType;     ///<  Execution queue type of the most recently executed task
-	uint16_t QueuePriority; ///<  Execution queue type of the most recently executed task
-	uint16_t TaskId;        ///<  ID of the most recently executed task
+	uint_t QueueType;     ///<  Execution queue type of the most recently executed task
+	uint_t QueuePriority; ///<  Execution queue type of the most recently executed task
+	uint_t TaskId;        ///<  ID of the most recently executed task
         
 }; ///< Task information data structure
 typedef struct OS_TASKMGR_TASKINFO_s OS_TASKMGR_TASKINFO_t; ///< Task information data structure data type

@@ -36,6 +36,7 @@
 
 extern int osTimer_Initialize (void);
 extern int osTimer_Enable (bool interruptEnable, uint8_t interruptPriority );
+extern int osTimer_Disable (void);
 
 #endif	/* OPERATING_SYSTEM_TIMER_H */
 

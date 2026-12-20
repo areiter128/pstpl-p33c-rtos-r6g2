@@ -34,7 +34,7 @@
 #ifndef RTOS_TASK_DECLARATION_INTERFACE_H
 #define	RTOS_TASK_DECLARATION_INTERFACE_H
 
-#include "core/apptask.h" // include application task data object definitions
+#include "./core/apptask.h" // include application task data object definitions
 
 /***********************************************************************************
  * @ingroup os-layer-rtos-properties-public-data-types
@@ -47,8 +47,8 @@
 struct IApplicationTask_s {
     
 	APPTASK_STATUS_t     Status;        ///< Status word of the application task object (single 16-bit data field)
-    APPTASK_TASKLINK_t   Functions;     ///< List of function pointers to main API application task functions
-    APPTASK_TASKEVENTS_t Events;        ///< List of function pointers to built-in task event handlers
+    APPTASK_FPTR_t   Functions;     ///< List of function pointers to main API application task functions
+    APPTASK_EVENTS_t Events;        ///< List of function pointers to built-in task event handlers
     APPTASK_PROPERTIES_t Properties;    ///< Task properties and settings
     APPTASK_STATISTICS_t Statistics;    ///< Application task execution time statistics information
         

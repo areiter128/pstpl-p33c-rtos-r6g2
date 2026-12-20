@@ -6,13 +6,13 @@
  * @version 1.0.6
  */
 
-#include <xc_tdal.h> // include device target device abstraction layer
+#include <xc_tdal.h> // include target device abstraction layer
+#include <dsp.h> // include DSP data types header files
 
-#include "os.h" // include operating system user configuration header file
-#include "taskmgr.h" // include private data type defiitions
-#include "taskerrors.h" // include task exception handler header file
-#include "inlines.h" // include RTOS execution inline functions header file
-
+#include "./execute.h" // include operating system execution header file
+#include "./taskmgr.h" // include private data type defiitions
+#include "./taskerrors.h" // include task exception handler header file
+#include "./inlines.h" // include RTOS execution inline functions header file
 #include "../boot/rtos_timer.h" // include RTOS timer module driver header file
 
 /*********************************************************************************
@@ -49,7 +49,9 @@ enum TASK_QUEUE_TYPE_e {
 	QUEUE_START = 1,        ///< Start sequence function execution queue
 	QUEUE_EXECUTE = 2,      ///< High-/Low-priority function execution queue
 	QUEUE_STOP = 3,         ///< Stop sequence function execution queue
-	QUEUE_DISPOSE = 4       ///< Dispose sequence function execution queue
+	QUEUE_DISPOSE = 4,      ///< Dispose sequence function execution queue
+    QUEUE_PRE_LU_PREP = 5,  ///< Pre Live Update Prepare function execution queue
+    QUEUE_POST_LU_REST = 6  ///< Post Live Update Restore function execution queue
         
 }; ///< 
 typedef enum TASK_QUEUE_TYPE_e TASK_QUEUE_TYPE_t; ///< Task execution queue types enumeration
@@ -68,7 +70,7 @@ typedef enum TASK_QUEUE_TYPE_e TASK_QUEUE_TYPE_t; ///< Task execution queue type
  ***********************************************************************************/
 enum TASK_QUEUE_EXECUTE_OPTION_e {
     
-    QUEUE_EXEC_NONE = 0,    ///< Does not execute any function of the active queue
+    QUEUE_EXEC_NONE = 0,    ///< Does not execue any function of the active queue
 	QUEUE_EXEC_LP = 1,      ///< Only executes low priority tasks
 	QUEUE_EXEC_HP = 2,      ///< Only executes high priority tasks
     QUEUE_EXEC_ENABLED = 3, ///< Only executes tasks, which are enabled in the active queue
@@ -92,8 +94,8 @@ static int rtos_Queue_Execute(
     TASK_QUEUE_TYPE_t type, 
     TASK_QUEUE_EXECUTE_OPTION_t priority);
 
-#if (true == RTOS_6G2_CAPTURE_STATISTICS) // Optional variables
-static uint32_t rtos_TaskExecTime_Update(uint16_t tStart, uint16_t tStop, uint16_t tLoops);
+#if (RTOS_6G2_CAPTURE_STATISTICS) // Optional variables
+static uint32_t rtos_TaskExecTime_Update(uint32_t tStart, uint32_t tStop, uint32_t tLoops);
 #endif
 
 /********************************************************************************* 
@@ -102,22 +104,22 @@ static uint32_t rtos_TaskExecTime_Update(uint16_t tStart, uint16_t tStop, uint16
  * @details Private high-/low-priority code profiling auxiliary variables
  *********************************************************************************/
 static volatile bool LowPriorityWait = true; 
-static volatile uint16_t LowPriorityTickCount = 0;
-#if (true == RTOS_6G2_CAPTURE_CPU_LOAD)
-static uint16_t lpMainLoopCycleCount = 10;
+static volatile uint_t LowPriorityTickCount = 0;
+#if (RTOS_6G2_CAPTURE_CPU_LOAD == true)
+static uint16_t lpMainLoopCycleCount = (uint16_t)RTOS_6G2_HPQ_SPIN_CYCLES; // CPU cycles of one iteration of the low-priority wait loop
 #endif
 /** @} */ // end of operating-system-properties-private-variables ~~~~~~~~~~~~~~
 
 // Debugging array for task execution profile tracking
-#if (true == RTOS_6G2_CAPTURE_PROFILE)
+#if (RTOS_6G2_CAPTURE_PROFILE == true)
   #if __DEBUG
-    uint16_t ptrTaskProfileArray = 0;
-    uint16_t arrTaskProfile[TASK_PROFILE_ARR_SIZE];
-    #if (true == RTOS_6G2_CAPTURE_STATISTICS)
-    uint32_t arrTaskTime[TASK_PROFILE_ARR_SIZE];
+    int ptrTaskProfileArray = 0;
+    int arrTaskProfile[RTOS_6G2_CAPTURE_BUF_SIZE];
+    #if (RTOS_6G2_CAPTURE_STATISTICS == true)
+    int arrTaskTime[RTOS_6G2_CAPTURE_BUF_SIZE];
     #endif
-    #if (true == RTOS_6G2_CAPTURE_CPU_LOAD)
-    uint16_t arrCpuLoad[TASK_PROFILE_ARR_SIZE];
+    #if (RTOS_6G2_CAPTURE_CPU_LOAD == true)
+    int arrCpuLoad[RTOS_6G2_CAPTURE_BUF_SIZE];
     #endif
   #endif
 #endif
@@ -145,10 +147,7 @@ static uint16_t lpMainLoopCycleCount = 10;
  **********************************************************************************/
 int rtos_Execute(void)
 {
-    int retval = 1;
-
-    // Initialize User Tasks and OS Timer
-    retval &= rtos_Initialize();
+    int retval=1;
     
     // Launch RTOS scheduler
     retval &= rtos_Start();
@@ -157,17 +156,17 @@ int rtos_Execute(void)
     while (false == taskManager.Status.bits.Disable) 
     {
         // After all code has been executed, reset counters to capture "free" CPU cycles
-        LowPriorityWait = true;         // Set Low-Priority Queue Wait
-        LowPriorityTickCount = 0;       // Clear Low Priority Timer Tick Counter
-        volatile uint16_t timeout = 0;  // Clear timeout counter
+        LowPriorityWait = true;     // Set Low-Priority Queue Wait
+        LowPriorityTickCount = 0;   // Clear Low Priority Timer Tick Counter
+        uint32_t timeout = 0;       // Clear timeout counter
 
         // wait while low-priority wait semaphore is set or a 'go' timeout occurs
-        while ((true == LowPriorityWait) && (timeout++ < RTOS_6G2_EXEC_PER_TIMEOUT));   // Wait until semaphore is cleared
+        while ((LowPriorityWait == true) && (timeout++ < RTOS_6G2_HPQ_TIMEOUT));   // Wait until semaphore is cleared
 
         // Check for high-priority task queue timeout events
         // => Throw task scheduler exception if high-priority task stopped responding
-        #if (true == RTOS_6G2_QUEUE_EXCEPTION_ENABLE)
-        if (timeout >= RTOS_6G2_EXEC_PER_TIMEOUT) 
+        #if (RTOS_6G2_QUEUE_EXCEPTION_ENABLE == true)
+        if (timeout >= RTOS_6G2_HPQ_TIMEOUT) 
         { DefaultTaskException(OS_TASKEX_HIGH_PRIORITY_TIMEOUT, NULL); }
         #endif
         
@@ -184,8 +183,9 @@ int rtos_Execute(void)
             taskManager.CpuLoad.CpuLoad = 0x7FFF;  // If timer overran more than once, set CPU load to 100%
         else
         {
+            // Within one timer period, the wait loop iterations fit into 16 bit
             uint16_t _tmrcap = _OSTIMER_PER;   // Add full timer period
-            uint16_t _tickcount = (uint16_t)(__builtin_muluu(timeout, lpMainLoopCycleCount));
+            uint16_t _tickcount = (uint16_t)(__builtin_muluu((uint16_t)timeout, lpMainLoopCycleCount));
             _tmrcap -= _tickcount;
             _tmrcap = (_tmrcap < _OSTIMER_PER ? _tmrcap : (_OSTIMER_PER-1));
             taskManager.CpuLoad.CpuLoad = (uint16_t)(__builtin_divf(_tmrcap, _OSTIMER_PER));
@@ -215,7 +215,7 @@ int rtos_Execute(void)
  **********************************************************************************/
 int rtos_End(void)
 {
-    int retval = 1;
+    int retval=1;
     
     // ToDo: System is not brought into a safe state before CPU reset is 
     //       invoked. Adding/call the STOP-sequence resulted in stalling
@@ -244,8 +244,8 @@ int rtos_End(void)
  **********************************************************************************/
 static int rtos_Initialize(void)
 {
-    int retval = 1;
-    uint16_t _id=0;
+    int retval=1;
+    uint32_t _id=0;
     
     // Initialize task data object
     for (int i=0; i<AppTaskQueue_Size; i++)
@@ -263,9 +263,6 @@ static int rtos_Initialize(void)
         AppTaskQueue[i]->Properties.TimeBase.Counter = 0;
     }
     
-    // Configure Operating System Timer
-    retval &= osTimer_Initialize();
-
     // Reset task manager status word
     taskManager.Status.bits.HpTimeout = 0;
     taskManager.Status.bits.LpTimeout = 0;
@@ -293,27 +290,47 @@ static int rtos_Initialize(void)
  *  when function rtos_Execute is called from user code. No further steps have 
  *  to be taken in user code to initialize the RTOS or user tasks.
  *
- **********************************************************************************/
+ **********************************************************************************/ 
 static int rtos_Start(void)
 {
-    int retval = 1;
+    int retval=1;
     
-    // Start Operating System Timer without interrupts (no high priority execution)
-    retval &= osTimer_Enable(false, 0);
+    if (true == taskManager.Status.bits.BootComplete)
+    {
 
-    // Execute function list covering user-task initialization functions
-    retval &= rtos_Queue_Execute(QUEUE_INITIALIZE, QUEUE_EXEC_ALL);
+        if (false == taskManager.Status.bits.LiveUpdate) 
+        { 
+            retval &= rtos_Initialize(); // Initialize User Tasks and OS Timer
+        }
 
-    // Execute function list covering user-task start-up functions
-    retval &= rtos_Queue_Execute(QUEUE_START, QUEUE_EXEC_ENABLED);
+        // Always execute
+        retval &= osTimer_Disable(); // Disable Operating System Timer
+        retval &= osTimer_Initialize(); // Configure Operating System Timer
 
-    // Reset all task counters
-    retval &= rtos_TaskExecCounter_Reset();
+        if (false == taskManager.Status.bits.LiveUpdate) 
+        { 
+            // Execute function list covering user-task initialization functions
+            retval &= rtos_Queue_Execute(QUEUE_INITIALIZE, QUEUE_EXEC_ALL); 
+            // Execute function list covering user-task start-up functions
+            retval &= rtos_Queue_Execute(QUEUE_START, QUEUE_EXEC_ENABLED);
+        }
+        else // Short-Cut Start Sequence after Live Update Panel Switch
+        {
+            // Execute function list covering user-task Post Live Update Restore functions
+            retval &= rtos_Queue_Execute(QUEUE_POST_LU_REST, QUEUE_EXEC_ALL); 
+            taskManager.Status.bits.LiveUpdate = 0; // Live update completed
+        }
 
-    // Start Operating System Timer with interrupts (starts high priority task execution)
-    retval &= osTimer_Enable(true, _OSTIMER_PRIORITY);
-   
-    return(retval);
+        // Reset all task counters
+        retval &= rtos_TaskExecCounter_Reset();
+
+        // Start Operating System Timer with interrupts (starts high priority task execution)
+        retval &= osTimer_Enable(true, _OSTIMER_PRIORITY);
+ 
+        return(retval);
+    }
+    else { return(0); }
+        
 }
 
 /*********************************************************************************
@@ -328,7 +345,7 @@ static int rtos_Start(void)
  **********************************************************************************/
 static int rtos_Stop(void)
 {
-    int retval = 1;
+    int retval=1;
     
     // Execute function list covering user-task stop functions
     retval &= rtos_Queue_Execute(QUEUE_STOP, QUEUE_EXEC_ALL);
@@ -365,18 +382,18 @@ static int rtos_Stop(void)
  *  - @ref _OSTIMER_PRIORITY
  * 
  **********************************************************************************/
-#if (true == _OSTIMER_ALTWREG_ENABLE)
+#if (_OSTIMER_ALTWREG_ENABLE == true)
 #define STR(x)   #x
 #define XSTR(x)  STR(x)
 #define MSG(x)   STR(x)
-#pragma message  MSG(Info: RTOS Timer expects alternate working registers to be assigned to priority level XSTR(_OSTIMER_PRIORITY))
+#pragma message  MSG(Info: RTOS Timer XSTR(RTOS_6G2_EXECUTION_TIMER) uses alternate working registers assigned to priority level XSTR(_OSTIMER_PRIORITY))
 void __attribute__((__interrupt__, context, no_auto_psv)) _OsTimerInterrupt(void)
 #else
 #pragma message "Info: RTOS Timer ignores alternate working registers."
 void __attribute__((__interrupt__, no_auto_psv)) _OsTimerInterrupt(void)
 #endif
 {
-	int retval = 1;
+	int retval=1;
 
     // Increment execution period counter
     taskManager.Timebase.Counter++;             // Increment task manager OS time-base counter
@@ -385,8 +402,8 @@ void __attribute__((__interrupt__, no_auto_psv)) _OsTimerInterrupt(void)
     
     // Check for low-priority task queue timeout events
     // => Throw task scheduler exception if low priority task stopped responding
-    #if (true == RTOS_6G2_QUEUE_EXCEPTION_ENABLE)
-    if (taskManager.Timebase.Counter > RTOS_6G2_EXEC_LPQ_TIMEOUT) 
+    #if (RTOS_6G2_QUEUE_EXCEPTION_ENABLE == true)
+    if (taskManager.Timebase.Counter > RTOS_6G2_LPQ_TIMEOUT) 
     { DefaultTaskException(OS_TASKEX_LOW_PRIORITY_TIMEOUT, NULL); }
     #endif
     
@@ -398,7 +415,7 @@ void __attribute__((__interrupt__, no_auto_psv)) _OsTimerInterrupt(void)
     retval &= rtos_Queue_Execute(QUEUE_EXECUTE, QUEUE_EXEC_HP); // execute the high priority task queue
 
     // Check for high-priority task queue time quota violation event
-    #if (true == RTOS_6G2_QUEUE_EXCEPTION_ENABLE)
+    #if (RTOS_6G2_QUEUE_EXCEPTION_ENABLE == true)
     if (1 == _OSTIMER_IF) 
     {
         DefaultTaskException(OS_TASKEX_HIGH_PRIORITY_QUOTA_VIOLATION, NULL); // Throw exception
@@ -432,13 +449,13 @@ void __attribute__((__interrupt__, no_auto_psv)) _OsTimerInterrupt(void)
 static int rtos_Queue_Execute(TASK_QUEUE_TYPE_t type, TASK_QUEUE_EXECUTE_OPTION_t priority)
 {
     bool _exec=false; // Flag indicating if task is due to be executed
-    int retval = 1; // common return variable
+    int  retval=1; // Common return variable
     
     // --------------------------------------------------
         
     // Track if all execution layers are executed
-    if (QUEUE_EXEC_HP == priority) { taskManager.Status.bits.HpActive = true; }
-    if (QUEUE_EXEC_LP == priority) { taskManager.Status.bits.LpActive = true; }
+    if (priority == QUEUE_EXEC_HP) taskManager.Status.bits.HpActive = true;
+    if (priority == QUEUE_EXEC_LP) taskManager.Status.bits.LpActive = true;
     
     // Roll through queue executing due tasks
     for (int i=0; i<AppTaskQueue_Size; i++) 
@@ -481,11 +498,11 @@ static int rtos_Queue_Execute(TASK_QUEUE_TYPE_t type, TASK_QUEUE_EXECUTE_OPTION_
             // If function pointer is not NULL, call task function
             if (fcall != NULL) 
             { 
-                #if (true == RTOS_6G2_CAPTURE_STATISTICS) // Optional variables 
+                #if (RTOS_6G2_CAPTURE_STATISTICS == true) // Optional variables 
                 // Capture most recent timer value
                 uint32_t _texec=0;
-                uint16_t _tstop=0;
-                uint16_t _tstart = _OSTIMER_TMRCAP;
+                uint32_t _tstop=0;
+                uint32_t _tstart = _OSTIMER_TMRCAP;
                 uint32_t _tloops = taskManager.Timebase.Counter;
                 #endif
 
@@ -500,25 +517,20 @@ static int rtos_Queue_Execute(TASK_QUEUE_TYPE_t type, TASK_QUEUE_EXECUTE_OPTION_
                 // Call Task Function
                 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
                 AppTaskQueue[i]->Status.Busy = true;    // Set BUSY status
-                int rtv = fcall();                      // Call task function, capturing individual result
+                int rtv = fcall();                 // Call task function, capturing individual result
                 retval &= rtv;                          // accumulate function call results
                 AppTaskQueue[i]->Status.Busy = false;   // Clear BUSY status
                 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
                 AppTaskQueue[i]->Properties.ReturnValue = rtv;     // log last, individual function result
 
-                // Invoke task call chain return value error (return value = zero)
-                #if (true == RTOS_6G2_QUEUE_EXCEPTION_ENABLE)
-                if (QUEUE_EXECUTE == type)
-                {
-                    if (0 == rtv) 
-                    { DefaultTaskException(OS_TASKEX_TASK_RET_ERROR, AppTaskQueue[i]); }
-                }
+                #if (RTOS_6G2_QUEUE_EXCEPTION_ENABLE == true)
+                if( rtv == 0) { DefaultTaskException(OS_TASKEX_TASK_RET_ERROR, AppTaskQueue[i]); }
                 #endif 
                 
                 // ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-                #if (true == RTOS_6G2_CAPTURE_STATISTICS)
+                #if (RTOS_6G2_CAPTURE_STATISTICS == true)
 
                     if(taskManager.Status.bits.Statistics)
                     {
@@ -532,22 +544,22 @@ static int rtos_Queue_Execute(TASK_QUEUE_TYPE_t type, TASK_QUEUE_EXECUTE_OPTION_
                         AppTaskQueue[i]->Statistics.AvgTime >>= 1;
                     } 
 
-                    #if (true == RTOS_6G2_CAPTURE_PROFILE)
+                    #if (RTOS_6G2_CAPTURE_PROFILE == true)
 
                         #if __DEBUG
 
                         // In debug mode with statistics enabled, capture task execution time
                         arrTaskProfile[ptrTaskProfileArray] = taskManager.TaskInfo.TaskId;
 
-                        #if (true == RTOS_6G2_CAPTURE_STATISTICS)
+                        #if (RTOS_6G2_CAPTURE_STATISTICS == true)
                         arrTaskTime[ptrTaskProfileArray] = (AppTaskQueue[i]->Statistics.ExecTime);
                         #endif
 
-                        #if (true == RTOS_6G2_CAPTURE_CPU_LOAD)
+                        #if (RTOS_6G2_CAPTURE_CPU_LOAD == true)
                         arrCpuLoad[ptrTaskProfileArray] = taskManager.CpuLoad.CpuLoad;
                         #endif
 
-                        if (ptrTaskProfileArray++ >= TASK_PROFILE_ARR_SIZE) 
+                        if (++ptrTaskProfileArray >= RTOS_6G2_CAPTURE_BUF_SIZE) 
                         {
                             Nop(); // In debug mode, place break point here
                             Nop();
@@ -582,13 +594,13 @@ static int rtos_Queue_Execute(TASK_QUEUE_TYPE_t type, TASK_QUEUE_EXECUTE_OPTION_
  **********************************************************************************/
 static int rtos_TaskExecCounter_Update(void)
 {
-    int retval = 1;
+    int retval=1;
 
     // Capture most recent time base counter to prevent drift across tasks
-    uint16_t _tstep = taskManager.Timebase.Counter;  
+    uint32_t _tstep = taskManager.Timebase.Counter;  
     
     // Decrement all task execution counters
-    for (int i=0; i<AppTaskQueue_Size; i++) 
+    for (uint32_t i=0; i<AppTaskQueue_Size; i++) 
     { AppTaskQueue[i]->Properties.TimeBase.Counter -= _tstep; }
 
     // Reset common time base counter
@@ -612,11 +624,10 @@ static int rtos_TaskExecCounter_Update(void)
  **********************************************************************************/
 static int rtos_TaskExecCounter_Reset(void)
 {
-    int retval = 1;
+    int retval=1;
 
     // Increment all task execution counters
-    for (int i=0; i<AppTaskQueue_Size; i++) 
-    {
+    for (int i=0; i<AppTaskQueue_Size; i++) {
         AppTaskQueue[i]->Properties.TimeBase.Counter = 0;
         AppTaskQueue[i]->Properties.TimeBase.Counter += AppTaskQueue[i]->Properties.TimeBase.Offset;
         AppTaskQueue[i]->Properties.TimeBase.Counter += AppTaskQueue[i]->Properties.TimeBase.Period;
@@ -643,7 +654,7 @@ static int rtos_TaskExecCounter_Reset(void)
  *
  **********************************************************************************/
 #if (RTOS_6G2_CAPTURE_STATISTICS) // Optional variables 
-static uint32_t rtos_TaskExecTime_Update(uint16_t tStart, uint16_t tStop, uint16_t tLoops)
+static uint32_t rtos_TaskExecTime_Update(uint32_t tStart, uint32_t tStop, uint32_t tLoops)
 {
     uint32_t tExec=0;
     

@@ -4,7 +4,7 @@
  * @date    June 29, 2023, 10:14 AM
  */
 
-#include "exceptions.h" // include RTOS exception header file
+#include "../IExceptions.h" // include RTOS exception header file
 
 /**********************************************************************************
  * @ingroup os-layer-exc-properties-public-variables
@@ -44,7 +44,7 @@ volatile __attribute__((__persistent__)) IRQ_EXCEPTION_t IrqExceptionLog; ///< d
  *  CPU reset to be available afterwards for analysis.
  *
  *********************************************************************************/
-volatile __attribute__((__persistent__)) TASK_EXCEPTION_t TaskExceptionLog; ///< data structure used as buffer for captured task exception information
+volatile __attribute__((persistent)) TASK_EXCEPTION_t TaskExceptionLog; ///< data structure used as buffer for captured task exception information
 
 /**************************************************************************************************
  * @ingroup os-layer-exc-functions-public 

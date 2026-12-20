@@ -82,5 +82,20 @@ int osTimer_Enable (bool interruptEnable, uint8_t interruptPriority)
     return(retval);
 }
 
+/***********************************************************************************
+ * @ingroup os-layer-library-timer-public-functions
+ * @brief   Disables the timer used as time-base for the task scheduler
+ * @return  unsigned integer (0=failure, 1=success)
+ * 
+ * @details
+ *  Before the task scheduler time base has been initialized, this function 
+ *  can be used to disable the timer and prevent the scheduled task execution.
+ *
+ **********************************************************************************/
+int osTimer_Disable (void)
+{
+    return(p33c_Timer_Disable());
+}
+
 // ________________________________
 // end of file

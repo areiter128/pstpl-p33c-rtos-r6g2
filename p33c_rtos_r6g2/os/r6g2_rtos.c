@@ -1,5 +1,5 @@
 /*
- * @file    rtos.c
+ * @file    r6g2_rtos.c
  * @brief   Real time operating system core engine interface layer
  * @author  M91406
  * @date    05/27/2021
@@ -8,9 +8,8 @@
 
 #include <stdint.h> // include standard integer data types
 
-#include "boot/rtos_boot.h" // include common boot modules header file
-
-#include "IExceptions.h" // include exception handler interface header file
+#include "./boot/rtos_boot.h" // include common boot modules header file
+#include "./IExceptions.h" // include exception handler interface header file
 
 // Private function prototypes of task list execution functions
 extern int rtos_Execute(void);
@@ -31,33 +30,31 @@ extern int rtos_End(void);
  **********************************************************************************/
 int rtos_Boot(void)
 {
-    uint16_t retval=1;
-    
-    if (!_SFTSWP)
-    {
-        retval &= osFosc_Initialize(); ///< Set up system oscillator for 100 MIPS operation
-        retval &= osAclk_Initialize(); ///< Set up Auxiliary PLL for 500 MHz (source clock to PWM module)
-        retval &= osGpio_Initialize(); ///< Initialize common device GPIOs
+    int retval = 1;
+
+    // A soft swap of the flash panels (dual-boot live update) restarts the firmware without reset of the clocks and
+    // peripherals: the essential chip resources are kept and the tasks are restored instead of being initialized
+    taskManager.Status.bits.LiveUpdate = _SFTSWP;
+
+    if (false == taskManager.Status.bits.LiveUpdate) 
+    { 
+        retval &= osFosc_Initialize();  ///< Set up system oscillator for 100 MIPS operation
+        retval &= osAclk_Initialize();  ///< Set up Auxiliary PLL for 500 MHz (source clock to PWM module)
+        retval &= osGpio_Initialize();  ///< Initialize common device GPIOs
 
     #if !defined (__BOOTLOADER)
-        retval &= osDsp_Initialize();  ///< Initialize the DSP engine for fractional multiplication with saturation
+        retval &= osDsp_Initialize();   ///< Initialize the DSP engine for fractional multiplication with saturation
     #endif
-
-        retval &= Exceptions_SoftTrapsInitialize(false, false, false); // Initialize Soft-Traps configuring DSP events
-
-        if(retval) taskManager.Status.bits.BootComplete = 1; // Set Boot Complete flag bit
-        
     }
     else
     {
-        _SFTSWP = 0;
-        _T1IE = 1;
-        _GIE = 1;
-        
-        retval &= Exceptions_SoftTrapsInitialize(false, false, false); // Initialize Soft-Traps configuring DSP events
-
-        if(retval) taskManager.Status.bits.BootComplete = 1; // Set Boot Complete flag bit
+        _SFTSWP = 0;    // Clear the soft swap flag
+        _GIE = 1;       // Enable interrupts (the RTOS timer interrupt is enabled when the RTOS is started)
     }
+
+    retval &= Exceptions_SoftTrapsInitialize(false, false, false); // Initialize Soft-Traps configuring DSP events
+        
+    if(retval) taskManager.Status.bits.BootComplete = 1; // Set Boot Complete flag bit
     
     return(retval);
 }
@@ -84,10 +81,8 @@ int rtos_Boot(void)
  **********************************************************************************/
 int rtos_Run(void)
 {
-    int retval = 1;
-
     // Execute RTS scheduler
-    retval &= rtos_Execute();
+    rtos_Execute();
 
     // Exit RTOS execution is triggering a CPU reset
     CPU_RESET();    // if the firmware ever ends up here, reset the CPU
@@ -107,12 +102,8 @@ int rtos_Run(void)
  **********************************************************************************/
 int rtos_Stop(void)
 {
-    int retval = 1;
-    
     // Execute function list covering user-task start-up functions
-    retval &= rtos_End();
-    
-    return(retval);
+    return(rtos_End());
 }
 
 /*********************************************************************************
@@ -128,10 +119,15 @@ int rtos_Stop(void)
  **********************************************************************************/
 int rtos_Exit(void)
 {
-    int retval = 1;
-    
     // Execute function list covering user-task start-up functions
-    retval &= rtos_End();
+    return(rtos_End());
+}
+
+int rtos_Standby(void)
+{
+    int retval=1;
+    
+    
     
     return(retval);
 }
