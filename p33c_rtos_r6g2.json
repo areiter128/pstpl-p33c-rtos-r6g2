@@ -3,7 +3,7 @@
   "name": "p33c_rtos_r6g2",
   "category": "rtos",
   "label": "dsPIC33C RTOS R6G2",
-  "version": "2.1.39",
+  "version": "2.1.40",
   "description": "Real-time operating system for dsPIC33C Digital Signal Controllers. Provides task management, boot sequence initialization, exception handling, and system clock configuration.",
   "author": "M91406",
   "copyright": "Microchip Technology Inc.",
